@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dttl2tpwmxw31"]
+
+[ext_resource type="PackedScene" uid="uid://dvkp5365ro8fc" path="res://scenes/player.tscn" id="1_uwrxv"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uwrxv"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_yqjtg"]
+sky_material = SubResource("ProceduralSkyMaterial_uwrxv")
+
+[sub_resource type="Environment" id="Environment_lnu2h"]
+background_mode = 2
+sky = SubResource("Sky_yqjtg")
+glow_enabled = true
+
+[node name="Game" type="Node3D" unique_id=1023525074]
+
+[node name="Player" parent="." unique_id=1767186545 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.47633, 1.4279702, 18.037693)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1983791261]
+environment = SubResource("Environment_lnu2h")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=847126371]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="terrain" type="Node3D" parent="." unique_id=1309352663]
+
+[node name="floor" type="CSGBox3D" parent="terrain" unique_id=1173190563]
+use_collision = true
+size = Vector3(60, 0.001, 60)
+
+[node name="boundary" type="CSGBox3D" parent="terrain/floor" unique_id=1096272924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+size = Vector3(60, 8, 60)
+
+[node name="bound-cutout" type="CSGBox3D" parent="terrain/floor/boundary" unique_id=2039278443]
+operation = 2
+size = Vector3(58, 8, 58)
+
+[node name="archway" type="CSGBox3D" parent="terrain/floor" unique_id=1655383407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 14.690545)
+size = Vector3(1, 8, 30)
+
+[node name="arch-cutout" type="CSGCylinder3D" parent="terrain/floor/archway" unique_id=589800484]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, -1.8766148, 0)
+operation = 2
+radius = 3.6914063
+
+[node name="CSGBox3D" type="CSGBox3D" parent="terrain/floor" unique_id=210027581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2, 0)
+size = Vector3(30, 8, 1)
