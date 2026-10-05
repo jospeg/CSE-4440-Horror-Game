@@ -13,15 +13,27 @@ var t_bob = 0.0
 
 @onready var head = $head
 @onready var camera = $head/Camera3D
+@onready var ray : RayCast3D = $head/Camera3D/RayCast3D
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	ray.add_exception(self)
 
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
 			head.rotate_y(-event.relative.x * SENSITIVITY)
 			camera.rotate_x(-event.relative.y * SENSITIVITY)
 			camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-40), deg_to_rad(60))
+			
+	if event.is_action_pressed("interact"):
+		_try_interact()
+
+func _try_interact() -> void:
+	if not ray.is_colliding():
+		return
+	var target = ray.get_collider()
+	if target and target.has_method("interact"):
+		target.interact(self)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.

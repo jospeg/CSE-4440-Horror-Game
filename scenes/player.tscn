@@ -20,3 +20,6 @@ shape = SubResource("ConvexPolygonShape3D_g2els")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6550514, 0)
 
 [node name="Camera3D" type="Camera3D" parent="head" unique_id=63687659]
+
+[node name="RayCast3D" type="RayCast3D" parent="head/Camera3D" unique_id=1112154568]
+target_position = Vector3(0, 0, -3)
