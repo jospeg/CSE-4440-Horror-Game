@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dtcujtwmk1lvy"]
+
+[ext_resource type="PackedScene" uid="uid://bvvulwbqkxrc6" path="res://assets/Character_Killer.fbx" id="1_jc8e8"]
+
+[node name="Killer" unique_id=173244714 instance=ExtResource("1_jc8e8")]
+
+[node name="Skeleton3D" parent="." index="0" unique_id=1152114011]
+bones/0/position = Vector3(2.4586916e-07, 1.1111548, -0.0049268156)
+bones/7/rotation = Quaternion(0.019424582, -0.5999524, 0.7997781, 0.0059005516)
+bones/8/rotation = Quaternion(-0.14226559, 0.08697961, 0.006796726, 0.98597616)
+bones/9/rotation = Quaternion(1.0752858e-07, 0.009084669, 2.4202745e-07, 0.99995875)
+bones/10/rotation = Quaternion(2.4255647e-07, 0.0031878196, -6.570918e-08, 0.999995)
+bones/11/rotation = Quaternion(6.44078e-08, -0.0005204286, -1.8373416e-07, 0.9999999)
+bones/12/rotation = Quaternion(-0.14652798, -1.2440267e-07, -0.13962369, 0.97930324)
+bones/13/rotation = Quaternion(0.06422679, -0.014316126, 0.106997155, 0.99207944)
+bones/15/rotation = Quaternion(0.7996557, -0.006296319, 0.02039617, 0.6000793)
+bones/16/rotation = Quaternion(0.0076524615, 0.98587203, -0.14217293, 0.088230945)
+bones/17/rotation = Quaternion(2.0954364e-08, -0.012992939, -2.4051405e-07, 0.9999156)
+bones/18/rotation = Quaternion(1.069193e-07, 0.0019207391, 2.4544715e-07, 0.9999982)
+bones/19/rotation = Quaternion(3.1877502e-07, -0.0017067076, -1.9011713e-07, 0.99999857)
+bones/20/rotation = Quaternion(0.1308614, 1.0304878e-09, -0.1455736, 0.9806547)
+bones/21/rotation = Quaternion(0.0074298815, -0.005843872, -0.029289298, 0.99952626)
+bones/23/rotation = Quaternion(1.5332276e-05, -0.014679681, 0.99986124, -0.007877504)
+bones/24/rotation = Quaternion(0.028108293, -0.0012980992, -0.044232335, 0.998625)
+bones/25/rotation = Quaternion(0.34726465, -0.6134156, 0.38565406, 0.5953146)
+bones/28/rotation = Quaternion(-6.8965135e-05, 0.014670521, 0.99988097, -0.0047793747)
+bones/29/rotation = Quaternion(-0.02812565, 0.001127602, -0.03879195, 0.99885076)
+bones/30/rotation = Quaternion(0.3844285, -0.5959626, 0.3460045, 0.6142673)
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." index="2" unique_id=1316796798]
