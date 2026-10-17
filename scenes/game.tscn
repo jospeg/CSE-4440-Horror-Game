@@ -41,12 +41,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.47633, 1.4279702, 18.0376
 environment = SubResource("Environment_lnu2h")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=847126371]
-<<<<<<< HEAD
+
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 light_color = Color(0, 0, 0, 1)
-=======
+
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 10.047879, 0)
->>>>>>> 93d72b6d26be46640a3158649f0fc704d9f9ff3b
 shadow_enabled = true
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=90919046]
