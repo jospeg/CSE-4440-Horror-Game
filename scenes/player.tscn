@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dvkp5365ro8fc"]
 
 [ext_resource type="Script" uid="uid://m6is5o6ksaji" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://c3j1wqqwi8rpe" path="res://flashlight.gd" id="2_g2els"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_1ptfn"]
 
@@ -23,3 +24,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6550514, 0)
 
 [node name="RayCast3D" type="RayCast3D" parent="head/Camera3D" unique_id=1112154568]
 target_position = Vector3(0, 0, -3)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="head/Camera3D" unique_id=1779249677]
+light_color = Color(0.9372549, 0.9372549, 0.85490197, 1)
+light_energy = 2.0
+shadow_enabled = true
+spot_range = 15.0
+spot_angle = 30.0
+script = ExtResource("2_g2els")
