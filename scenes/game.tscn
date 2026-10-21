@@ -36,6 +36,7 @@ material = SubResource("StandardMaterial3D_mkxhn")
 
 [node name="Player" parent="." unique_id=1767186545 instance=ExtResource("1_uwrxv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.47633, 1.4279702, 18.037693)
+collision_mask = 2
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1983791261]
 environment = SubResource("Environment_lnu2h")
@@ -52,29 +53,55 @@ navigation_mesh = SubResource("NavigationMesh_1ptfn")
 
 [node name="floor" type="CSGBox3D" parent="NavigationRegion3D/terrain" unique_id=1173190563]
 use_collision = true
+collision_layer = 2
+collision_mask = 0
 size = Vector3(60, 0.001, 60)
 
 [node name="boundary" type="CSGBox3D" parent="NavigationRegion3D/terrain/floor" unique_id=1096272924]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+collision_layer = 2
+collision_mask = 0
 size = Vector3(60, 8, 60)
 
 [node name="bound-cutout" type="CSGBox3D" parent="NavigationRegion3D/terrain/floor/boundary" unique_id=2039278443]
 operation = 2
+collision_layer = 2
+collision_mask = 0
 size = Vector3(58, 8, 58)
 
 [node name="archway" type="CSGBox3D" parent="NavigationRegion3D/terrain/floor" unique_id=1655383407]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 14.690545)
+collision_layer = 2
+collision_mask = 0
 size = Vector3(1, 8, 30)
 
 [node name="arch-cutout" type="CSGCylinder3D" parent="NavigationRegion3D/terrain/floor/archway" unique_id=589800484]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, -1.8766148, 0)
+collision_layer = 2
+collision_mask = 0
 radius = 3.6914063
 material = SubResource("StandardMaterial3D_bu47m")
 script = ExtResource("2_lnu2h")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D/terrain/floor" unique_id=210027581]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2, 0)
+collision_layer = 2
+collision_mask = 0
 size = Vector3(30, 8, 1)
+
+[node name="PatrolPath" type="Node3D" parent="NavigationRegion3D" unique_id=2099356382]
+
+[node name="Point1" type="Marker3D" parent="NavigationRegion3D/PatrolPath" unique_id=80347082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.600811, 1.9073486e-06, -26.497484)
+
+[node name="Point2" type="Marker3D" parent="NavigationRegion3D/PatrolPath" unique_id=1553080307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.567205, -1.9073486e-06, -4.051893)
+
+[node name="Point3" type="Marker3D" parent="NavigationRegion3D/PatrolPath" unique_id=2095822505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5204058, 0, -3.6359653)
+
+[node name="Point4" type="Marker3D" parent="NavigationRegion3D/PatrolPath" unique_id=1261860581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7596793, 0, -25.781769)
 
 [node name="TestCube" type="StaticBody3D" parent="." unique_id=294546130]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.471469, 1.2703481, 14.557979)
@@ -86,8 +113,11 @@ mesh = SubResource("BoxMesh_b57u1")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TestCube" unique_id=1554026908]
 shape = SubResource("BoxShape3D_b57u1")
 
-[node name="Killer-V0" parent="." unique_id=1859695718 instance=ExtResource("4_lbhrr")]
+[node name="Killer-V0" parent="." unique_id=1859695718 node_paths=PackedStringArray("patrol_points") instance=ExtResource("4_lbhrr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.503836, 1.0004978, -16.988668)
+collision_layer = 4
+collision_mask = 3
 player_path = NodePath("../Player")
+patrol_points = [NodePath("../NavigationRegion3D/PatrolPath/Point1"), NodePath("../NavigationRegion3D/PatrolPath/Point2"), NodePath("../NavigationRegion3D/PatrolPath/Point3"), NodePath("../NavigationRegion3D/PatrolPath/Point4")]
 
 [connection signal="button_pressed" from="TestCube" to="NavigationRegion3D/terrain/floor/archway/arch-cutout" method="_on_test_cube_button_pressed"]

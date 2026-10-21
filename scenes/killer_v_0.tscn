@@ -10,9 +10,15 @@
 script = ExtResource("1_tn6ma")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1735794937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0036738, 0)
 mesh = SubResource("CapsuleMesh_1ptfn")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=793303974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0036738, 0)
 shape = SubResource("CapsuleShape3D_p3vtu")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=2116840839]
+
+[node name="VisionRay" type="RayCast3D" parent="." unique_id=304044162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5046089, 0)
+target_position = Vector3(0, 0, -15)
