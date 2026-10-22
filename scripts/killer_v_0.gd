@@ -47,8 +47,17 @@ func _physics_process(delta: float) -> void:
 		State.PATROL:
 			handle_patrol(delta)
 		State.CHASE:
-			handle_chase()
+			handle_chase(delta)
+		State.INVESTIGATE:
+			handle_investigate(delta)
+		State.ATTACK:
+			handle_attack()
+		State.RETURN:
+			handle_return(delta)
+		State.STUN:
+			handle_stun()
 	
+	looking()
 	move_and_slide()
 
 # state machine handlers
@@ -62,6 +71,7 @@ func handle_patrol(delta):
 	if nav_agent.is_navigation_finished():
 		if patrol_timer <= 0.0:
 			patrol_timer = patrol_wait
+			stop_and_idle()
 		else:
 			patrol_timer -= delta
 			if patrol_timer <= 0.0:
@@ -72,12 +82,52 @@ func handle_patrol(delta):
 	if can_see_player():
 		enter_state(State.CHASE)
 
-func handle_chase():
-	nav_agent.set_target_position(player.global_position)
-	var next_nav_point = nav_agent.get_next_path_position()
-	velocity = (next_nav_point - global_position).normalized() * chase_speed
+func handle_chase(delta):
+	if not player:
+		enter_state(State.RETURN)
+		return
+	
+	move_towards(nav_agent.get_next_path_position(), chase_speed)
+	
+	if global_transform.origin.distance_to(player.global_transform.origin) < attack_range:
+		enter_state(State.ATTACK)
+	elif not can_see_player():
+		investigate_pos = player.global_transform.origin
+		enter_state(State.INVESTIGATE)
 
-func handle_investigate():
+func handle_investigate(delta):
+	if nav_agent.is_navigation_finished():
+		if investigate_timer <= 0.0:
+			investigate_timer = investigate_wait
+			stop_and_idle()
+		else:
+			investigate_timer -= delta
+			if investigate_timer <= 0.0:
+				enter_state(State.RETURN)
+	else:
+		move_towards(nav_agent.get_next_path_position(), walk_speed)
+	
+	if can_see_player():
+		enter_state(State.CHASE)
+
+func handle_return(delta):
+	if nav_agent.is_navigation_finished():
+		enter_state(State.PATROL)
+	else:
+		move_towards(nav_agent.get_next_path_position(), walk_speed)
+	
+	if can_see_player():
+		enter_state(State.CHASE)
+
+
+func handle_attack():
+	velocity = Vector3.ZERO
+	# TODO play attack anim
+	# TODO await anim.animation_finished
+	enter_state(State.CHASE)
+
+# TODO implement stun with stun gun
+func handle_stun():
 	pass
 
 # helper functions
@@ -94,6 +144,7 @@ func enter_state(new_state: State) :
 			return_pos = global_transform.origin
 
 func update_agent_target():
+	
 	match current_state:
 		State.PATROL:
 			if patrol_points.size() > 0:
@@ -134,6 +185,32 @@ func move_towards(next_pos, speed):
 	velocity.x = dir.x * speed
 	velocity.z = dir.z * speed
 
+func stop_and_idle():
+	velocity = Vector3.ZERO
+	# TODO add idle animation
+
+# when thing(player/item) emits noise, call this function from the thing and pass global_position
+func sound_alert(pos: Vector3 ):
+	if State not in [State.CHASE, State.ATTACK, State.STUN]:
+		investigate_pos = pos
+		enter_state(State.INVESTIGATE)
+
 # vision
 func can_see_player() -> bool:
 	return player and vision_ray.is_colliding() and vision_ray.get_collider() == player
+
+func looking():
+	if not player:
+		return
+	
+	var to_player = (player.global_transform.origin - global_transform.origin).normalized()
+	to_player.y = 0.0
+	var forward = -global_transform.basis.z
+	var angle_deg = rad_to_deg(acos(clamp(forward.dot(to_player), -1.0, 1.0)))
+	if angle_deg > VIEW_ANGLE * 0.5:
+		return # if the player is out of killer FOV, do nothing
+	
+	# if the player is in FOV, turn towards them
+	var ray_forward = -vision_ray.global_transform.basis.z
+	var new_dir = ray_forward.slerp(to_player, SMOOTHING_FACTOR).normalized()
+	vision_ray.look_at(vision_ray.global_transform.origin + new_dir, Vector3.UP)
