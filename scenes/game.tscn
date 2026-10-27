@@ -95,7 +95,7 @@ player_path = NodePath("../Player")
 [node name="Player" parent="." unique_id=1767186545 instance=ExtResource("1_uwrxv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.47633, 1.4279702, 18.037693)
 
-[node name="UI Canvas" type="CanvasLayer" parent="." unique_id=274207034]
+[node name="UI Canvas" type="CanvasLayer" parent="." unique_id=274207034 groups=["crosshair"]]
 
 [node name="Cursor" type="Control" parent="UI Canvas" unique_id=1123370717]
 layout_mode = 3

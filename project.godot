@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Inventory="*uid://84gmq7408oh7"
+PauseMenu="*uid://2i17nsyerxlu"
 
 [display]
 
