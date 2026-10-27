@@ -1,10 +1,10 @@
 extends SpotLight3D
 
 func _ready():
-	visible = false
-	
+	Inventory.equipped_changed.connect(func(item):
+		if item != Inventory.Item.FLASHLIGHT:
+			visible = false)
+
 func _unhandled_input(event):
-	if event.is_action_pressed("Flashlight"):
-		if Inventory.has_flashlight:
-			visible = not visible
-		
+	if event.is_action_pressed("use_item") and Inventory.equipped == Inventory.Item.FLASHLIGHT:
+		visible = not visible

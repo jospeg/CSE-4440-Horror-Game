@@ -3,7 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://dvkp5365ro8fc" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://58ogxoj3fjck" path="res://scripts/arch_cutout.gd" id="2_lnu2h"]
 [ext_resource type="Script" uid="uid://c8edggibgspn6" path="res://scenes/interact_test.gd" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://sa7enpwr6tvi" path="res://scenes/flashlight.tscn" id="3_p57ef"]
 [ext_resource type="PackedScene" uid="uid://dp70huui2n8w5" path="res://scenes/killer_v_0.tscn" id="4_lbhrr"]
+[ext_resource type="Script" uid="uid://c1b6saoasy3hv" path="res://cursor.gd" id="5_iywne"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uwrxv"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -33,9 +35,6 @@ material = SubResource("StandardMaterial3D_mkxhn")
 [sub_resource type="BoxShape3D" id="BoxShape3D_b57u1"]
 
 [node name="Game" type="Node3D" unique_id=1023525074]
-
-[node name="Player" parent="." unique_id=1767186545 instance=ExtResource("1_uwrxv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.47633, 1.4279702, 18.037693)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1983791261]
 environment = SubResource("Environment_lnu2h")
@@ -86,8 +85,32 @@ mesh = SubResource("BoxMesh_b57u1")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TestCube" unique_id=1554026908]
 shape = SubResource("BoxShape3D_b57u1")
 
+[node name="Flashlight" parent="." unique_id=1284838227 instance=ExtResource("3_p57ef")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -8.494144, 1.4668183, 11.711969)
+
 [node name="Killer-V0" parent="." unique_id=1859695718 instance=ExtResource("4_lbhrr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.503836, 1.0004978, -16.988668)
 player_path = NodePath("../Player")
+
+[node name="Player" parent="." unique_id=1767186545 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.47633, 1.4279702, 18.037693)
+
+[node name="UI Canvas" type="CanvasLayer" parent="." unique_id=274207034]
+
+[node name="Cursor" type="Control" parent="UI Canvas" unique_id=1123370717]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_iywne")
 
 [connection signal="button_pressed" from="TestCube" to="NavigationRegion3D/terrain/floor/archway/arch-cutout" method="_on_test_cube_button_pressed"]
