@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://jfljrjlamhcu"]
+
+[ext_resource type="Script" uid="uid://dgvtwimnaed1x" path="res://Scripts/player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://dmv253xblclds" path="res://Scripts/player_interact.gd" id="2_cvnsp"]
+[ext_resource type="Script" uid="uid://c4cw8c4b3ntcl" path="res://Scripts/head.gd" id="3_6t5aa"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_555du"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gocqp"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="Animation" id="Animation_6t5aa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.6172125, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_cvnsp"]
+resource_name = "headbob"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.1, 0, 0), Vector3(0, -0.1, 0), Vector3(0.1, 0, 0), Vector3(0, -0.1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6t5aa"]
+_data = {
+&"RESET": SubResource("Animation_6t5aa"),
+&"headbob": SubResource("Animation_cvnsp")
+}
+
+[node name="Player" type="CharacterBody3D" unique_id=887713004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9609127, 0)
+script = ExtResource("1_4flbx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1039482759]
+mesh = SubResource("CapsuleMesh_555du")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=717821687]
+shape = SubResource("CapsuleShape3D_gocqp")
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=1329220849]
+transform = Transform3D(1, 0, 0, 0, -5.5048215e-08, -1, 0, 1.2593563, -4.371139e-08, 0, 0.5333549, -0.09011483)
+target_position = Vector3(0, -1.5, 0)
+script = ExtResource("2_cvnsp")
+
+[node name="head" type="Node3D" parent="." unique_id=1255575623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42535353, -0.07415402)
+script = ExtResource("3_6t5aa")
+
+[node name="Camera3D" type="Camera3D" parent="head" unique_id=1223913864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6172125, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="head" unique_id=1746928302]
+root_node = NodePath("../Camera3D")
+libraries/ = SubResource("AnimationLibrary_6t5aa")

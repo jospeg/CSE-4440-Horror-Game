@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bpppmq1oalkfj"]
+
+[ext_resource type="PackedScene" uid="uid://jfljrjlamhcu" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://b0qf4unhc6g3d" path="res://Scenes/abandoned_house.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://vp5i7k1nt05d" path="res://House assets/door.tscn" id="3_8gbba"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gocqp"]
+size = Vector3(50, 1, 50)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7u77a"]
+albedo_color = Color(0.25943246, 0.5126787, 0.30325633, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_80w4g"]
+size = Vector2(50, 50)
+orientation = 1
+
+[node name="World" type="Node3D" unique_id=627676993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18958902, 0)
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=2003952842]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1713705364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_gocqp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1360807135]
+transform = Transform3D(1.0411073, 0, 0, 0, 1, 0, 0, 0, 0.90285224, -0.058582306, 0, 0)
+material_override = SubResource("StandardMaterial3D_7u77a")
+mesh = SubResource("QuadMesh_80w4g")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=109795371]
+transform = Transform3D(0.91700435, -0.3987092, -0.011576708, -0.022433363, -0.08052906, 0.99649984, -0.39824593, -0.91353494, -0.08278988, -0.33933687, 16.207825, -0.05513102)
+
+[node name="Player" parent="." unique_id=887713004 instance=ExtResource("1_jjgbg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.264828, 0.7877384, -19.945633)
+
+[node name="Abandoned_House" parent="." unique_id=361634044 instance=ExtResource("2_bo1nx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.3804, 2.2171555, 83.22182)
+
+[node name="front door" parent="." unique_id=1650719019 instance=ExtResource("3_8gbba")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.116987, 0.6907208, -27.6657)
+
+[node name="back door" parent="." unique_id=238192513 instance=ExtResource("3_8gbba")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.155106, 0.6907208, -41.139034)
