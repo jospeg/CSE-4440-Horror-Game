@@ -1,5 +1,6 @@
 extends CharacterBody3D
 
+# movement variables
 var speed
 const WALK_SPEED = 5.0
 const SPRINT_SPEED = 8.0
@@ -10,6 +11,10 @@ const SENSITIVITY = 0.003
 const BOB_FREQ = 2.0
 const BOB_AMP = 0.08
 var t_bob = 0.0
+
+# stun gun variables
+const STUN_COOLDOWN = 1.5
+var _stun_ready_at := 0.0
 
 @onready var head = $head
 @onready var camera = $head/Camera3D
@@ -27,6 +32,14 @@ func _unhandled_input(event):
 			
 	if event.is_action_pressed("interact"):
 		_try_interact()
+		
+	if event.is_action_pressed("equip_flashlight"):
+		Inventory.equip(Inventory.Item.FLASHLIGHT)
+	elif event.is_action_pressed("equip_stungun"):
+		Inventory.equip(Inventory.Item.STUN_GUN)
+		
+	if event.is_action_pressed("use_item") and Inventory.equipped == Inventory.Item.STUN_GUN:
+		_shoot_stun_gun()
 
 func _try_interact() -> void:
 	if not ray.is_colliding():
@@ -34,6 +47,14 @@ func _try_interact() -> void:
 	var target = ray.get_collider()
 	if target and target.has_method("interact"):
 		target.interact(self)
+
+func _shoot_stun_gun() -> void:
+	var now := Time.get_ticks_msec() / 1000.0
+	if now < _stun_ready_at:
+		return 
+	_stun_ready_at = now + STUN_COOLDOWN
+	
+	#ADD STUN LOGIC HERE / STUN SOUND EFFECTS HERE
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -79,3 +100,4 @@ func _headbob(time) -> Vector3:
 	pos.y = sin(time * BOB_FREQ) * BOB_AMP
 	pos.y = cos(time * BOB_FREQ)/2 * BOB_AMP
 	return pos
+	
