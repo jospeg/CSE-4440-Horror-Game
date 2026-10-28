@@ -16,3 +16,8 @@ mesh = SubResource("CapsuleMesh_1ptfn")
 shape = SubResource("CapsuleShape3D_p3vtu")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=2116840839]
+
+[node name="VisionRay" type="RayCast3D" parent="." unique_id=2097702010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49731517, 0)
+target_position = Vector3(0, 0, -7)
+collision_mask = 2

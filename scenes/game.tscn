@@ -83,6 +83,20 @@ script = ExtResource("2_lnu2h")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2, 0)
 size = Vector3(30, 8, 1)
 
+[node name="PatrolPoints" type="Node3D" parent="NavigationRegion3D" unique_id=1101928064]
+
+[node name="point1" type="Marker3D" parent="NavigationRegion3D/PatrolPoints" unique_id=794164290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4408779, 0.1469059, -26.707104)
+
+[node name="point2" type="Marker3D" parent="NavigationRegion3D/PatrolPoints" unique_id=23456786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.292503, 0.41051865, -26.830036)
+
+[node name="point3" type="Marker3D" parent="NavigationRegion3D/PatrolPoints" unique_id=1217818398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.619429, 0.15387666, -2.8480773)
+
+[node name="point4" type="Marker3D" parent="NavigationRegion3D/PatrolPoints" unique_id=2116895685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7155561, 0.09629774, -2.3139696)
+
 [node name="TestCube" type="StaticBody3D" parent="." unique_id=294546130]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.471469, 1.2703481, 14.557979)
 script = ExtResource("2_yqjtg")
@@ -96,12 +110,13 @@ shape = SubResource("BoxShape3D_b57u1")
 [node name="Flashlight" parent="." unique_id=1284838227 instance=ExtResource("3_p57ef")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -8.494144, 1.4668183, 11.711969)
 
-[node name="Killer-V0" parent="." unique_id=1859695718 instance=ExtResource("4_lbhrr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.503836, 1.0004978, -16.988668)
-player_path = NodePath("../Player")
-
 [node name="Player" parent="." unique_id=1767186545 instance=ExtResource("1_uwrxv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.47633, 1.4279702, 18.037693)
+
+[node name="Killer-V0" parent="." unique_id=1859695718 node_paths=PackedStringArray("patrol_points") instance=ExtResource("4_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.503836, 1.0004978, -16.988668)
+player_path = NodePath("../Player")
+patrol_points = [NodePath("../NavigationRegion3D/PatrolPoints/point1"), NodePath("../NavigationRegion3D/PatrolPoints/point2"), NodePath("../NavigationRegion3D/PatrolPoints/point3"), NodePath("../NavigationRegion3D/PatrolPoints/point4")]
 
 [node name="UI Canvas" type="CanvasLayer" parent="." unique_id=274207034 groups=["crosshair"]]
 layer = 5
