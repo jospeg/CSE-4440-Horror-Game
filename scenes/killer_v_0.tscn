@@ -3,8 +3,12 @@
 [ext_resource type="Script" uid="uid://dfe58iwqg2pvd" path="res://scripts/killer_v_0.gd" id="1_tn6ma"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_1ptfn"]
+radius = 0.4
+height = 1.8
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_p3vtu"]
+radius = 0.4
+height = 1.8
 
 [node name="Killer-V0" type="CharacterBody3D" unique_id=1859695718]
 script = ExtResource("1_tn6ma")
