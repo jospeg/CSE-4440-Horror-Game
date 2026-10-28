@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://sa7enpwr6tvi" path="res://scenes/flashlight.tscn" id="3_p57ef"]
 [ext_resource type="PackedScene" uid="uid://dp70huui2n8w5" path="res://scenes/killer_v_0.tscn" id="4_lbhrr"]
 [ext_resource type="Script" uid="uid://c1b6saoasy3hv" path="res://cursor.gd" id="5_iywne"]
+[ext_resource type="Shader" uid="uid://px4pakuj07kw" path="res://vignette.gdshader" id="7_u5sy4"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uwrxv"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -33,6 +34,13 @@ albedo_color = Color(0.99174136, 0.26086155, 0.70714015, 1)
 material = SubResource("StandardMaterial3D_mkxhn")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_b57u1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b5cq7"]
+shader = ExtResource("7_u5sy4")
+shader_parameter/vignette_color = Color(0, 0, 0, 1)
+shader_parameter/intensity = 0.6
+shader_parameter/radius = 0.35
+shader_parameter/softness = 0.45
 
 [node name="Game" type="Node3D" unique_id=1023525074]
 
@@ -96,6 +104,7 @@ player_path = NodePath("../Player")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.47633, 1.4279702, 18.037693)
 
 [node name="UI Canvas" type="CanvasLayer" parent="." unique_id=274207034 groups=["crosshair"]]
+layer = 5
 
 [node name="Cursor" type="Control" parent="UI Canvas" unique_id=1123370717]
 layout_mode = 3
@@ -112,5 +121,16 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("5_iywne")
+
+[node name="Vignette" type="CanvasLayer" parent="." unique_id=967043786]
+
+[node name="ColorRect" type="ColorRect" parent="Vignette" unique_id=1232290230]
+material = SubResource("ShaderMaterial_b5cq7")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [connection signal="button_pressed" from="TestCube" to="NavigationRegion3D/terrain/floor/archway/arch-cutout" method="_on_test_cube_button_pressed"]
