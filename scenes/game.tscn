@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://dttl2tpwmxw31"]
+
+[ext_resource type="PackedScene" uid="uid://dvkp5365ro8fc" path="res://scenes/player.tscn" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://58ogxoj3fjck" path="res://scripts/arch_cutout.gd" id="2_lnu2h"]
+[ext_resource type="Script" uid="uid://c8edggibgspn6" path="res://scenes/interact_test.gd" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://sa7enpwr6tvi" path="res://scenes/flashlight.tscn" id="3_p57ef"]
+[ext_resource type="PackedScene" uid="uid://dp70huui2n8w5" path="res://scenes/killer_v_0.tscn" id="4_lbhrr"]
+[ext_resource type="Script" uid="uid://c1b6saoasy3hv" path="res://cursor.gd" id="5_iywne"]
+[ext_resource type="Shader" uid="uid://px4pakuj07kw" path="res://vignette.gdshader" id="7_u5sy4"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uwrxv"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_yqjtg"]
+sky_material = SubResource("ProceduralSkyMaterial_uwrxv")
+
+[sub_resource type="Environment" id="Environment_lnu2h"]
+background_mode = 2
+sky = SubResource("Sky_yqjtg")
+glow_enabled = true
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_1ptfn"]
+vertices = PackedVector3Array(-0.5, 0.43197918, -1, -0.25, 0.43197918, -28.25, -28.25, 0.43197918, -28.25, -28.25, 0.43197918, -1, 1, 0.43197918, -1, 1.25, 0.43197918, 0.75, 28.5, 0.43197918, 0.5, 28.5, 0.43197918, -28.25, 1.25, 0.43197918, 10.5, 1.75, 0.43197918, 10.75, 1.25, 0.43197918, 28.5, 28.5, 0.43197918, 28.5, -1.5, 0.43197918, 10.75, -1, 0.43197918, 10.5, -1, 0.43197918, 1.25, -28.25, 0.43197918, 1.25, -28.25, 0.43197918, 28.5, -1, 0.43197918, 28.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(4, 0, 1), PackedInt32Array(5, 4, 6), PackedInt32Array(6, 4, 7), PackedInt32Array(7, 4, 1), PackedInt32Array(8, 5, 9), PackedInt32Array(9, 5, 6), PackedInt32Array(10, 9, 11), PackedInt32Array(11, 9, 6), PackedInt32Array(13, 12, 14), PackedInt32Array(14, 12, 15), PackedInt32Array(17, 16, 12), PackedInt32Array(12, 16, 15)]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bu47m"]
+albedo_color = Color(0.99174136, 0.26086155, 0.70714015, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mkxhn"]
+albedo_color = Color(0.99174136, 0.26086155, 0.70714015, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b57u1"]
+material = SubResource("StandardMaterial3D_mkxhn")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b57u1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b5cq7"]
+shader = ExtResource("7_u5sy4")
+shader_parameter/vignette_color = Color(0, 0, 0, 1)
+shader_parameter/intensity = 0.6
+shader_parameter/radius = 0.35
+shader_parameter/softness = 0.45
+
+[node name="Game" type="Node3D" unique_id=1023525074]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1983791261]
+environment = SubResource("Environment_lnu2h")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=847126371]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 10.047879, 0)
+light_color = Color(0, 0, 0, 1)
+shadow_enabled = true
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=90919046]
+navigation_mesh = SubResource("NavigationMesh_1ptfn")
+
+[node name="terrain" type="Node3D" parent="NavigationRegion3D" unique_id=1309352663]
+
+[node name="floor" type="CSGBox3D" parent="NavigationRegion3D/terrain" unique_id=1173190563]
+use_collision = true
+size = Vector3(60, 0.001, 60)
+
+[node name="boundary" type="CSGBox3D" parent="NavigationRegion3D/terrain/floor" unique_id=1096272924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+size = Vector3(60, 8, 60)
+
+[node name="bound-cutout" type="CSGBox3D" parent="NavigationRegion3D/terrain/floor/boundary" unique_id=2039278443]
+operation = 2
+size = Vector3(58, 8, 58)
+
+[node name="archway" type="CSGBox3D" parent="NavigationRegion3D/terrain/floor" unique_id=1655383407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 14.690545)
+size = Vector3(1, 8, 30)
+
+[node name="arch-cutout" type="CSGCylinder3D" parent="NavigationRegion3D/terrain/floor/archway" unique_id=589800484]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, -1.8766148, 0)
+radius = 3.6914063
+material = SubResource("StandardMaterial3D_bu47m")
+script = ExtResource("2_lnu2h")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D/terrain/floor" unique_id=210027581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2, 0)
+size = Vector3(30, 8, 1)
+
+[node name="TestCube" type="StaticBody3D" parent="." unique_id=294546130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.471469, 1.2703481, 14.557979)
+script = ExtResource("2_yqjtg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TestCube" unique_id=398075629]
+mesh = SubResource("BoxMesh_b57u1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TestCube" unique_id=1554026908]
+shape = SubResource("BoxShape3D_b57u1")
+
+[node name="Flashlight" parent="." unique_id=1284838227 instance=ExtResource("3_p57ef")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -8.494144, 1.4668183, 11.711969)
+
+[node name="Killer-V0" parent="." unique_id=1859695718 instance=ExtResource("4_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.503836, 1.0004978, -16.988668)
+player_path = NodePath("../Player")
+
+[node name="Player" parent="." unique_id=1767186545 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.47633, 1.4279702, 18.037693)
+
+[node name="UI Canvas" type="CanvasLayer" parent="." unique_id=274207034 groups=["crosshair"]]
+layer = 5
+
+[node name="Cursor" type="Control" parent="UI Canvas" unique_id=1123370717]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_iywne")
+
+[node name="Vignette" type="CanvasLayer" parent="." unique_id=967043786]
+
+[node name="ColorRect" type="ColorRect" parent="Vignette" unique_id=1232290230]
+material = SubResource("ShaderMaterial_b5cq7")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[connection signal="button_pressed" from="TestCube" to="NavigationRegion3D/terrain/floor/archway/arch-cutout" method="_on_test_cube_button_pressed"]
