@@ -2,7 +2,11 @@
 
 [ext_resource type="Script" uid="uid://dfe58iwqg2pvd" path="res://scripts/killer_v_0.gd" id="1_tn6ma"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gee14"]
+albedo_color = Color(1, 0, 0, 1)
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_1ptfn"]
+material = SubResource("StandardMaterial3D_gee14")
 radius = 0.4
 height = 1.8
 

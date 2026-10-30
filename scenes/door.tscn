@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://vp5i7k1nt05d"]
 
-[ext_resource type="Script" uid="uid://dmycpfvy6pxi3" path="res://Scripts/door.gd" id="1_x7d5k"]
+[ext_resource type="Script" uid="uid://dmycpfvy6pxi3" path="res://scripts/door.gd" id="1_x7d5k"]
+[ext_resource type="Script" uid="uid://biaovhw0t8cjf" path="res://scripts/door_interact.gd" id="2_uvdjg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mm7gy"]
 resource_name = "Puerta"
@@ -109,6 +110,7 @@ transform = Transform3D(7.275958e-12, 7.5442586e-10, 0.99999994, -9.313226e-10, 
 mesh = SubResource("ArrayMesh_mghwq")
 
 [node name="door" type="StaticBody3D" parent="hinge/Puerta" unique_id=1512938469]
+script = ExtResource("2_uvdjg")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="hinge/Puerta/door" unique_id=1016157151]
 shape = SubResource("ConcavePolygonShape3D_x7d5k")

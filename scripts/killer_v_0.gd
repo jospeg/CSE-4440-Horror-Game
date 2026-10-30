@@ -12,6 +12,7 @@ extends CharacterBody3D
 @export var attack_range = 1.5
 @export var investigate_wait = 3.0
 @export var patrol_wait = 2.0
+@export var stun_wait = 2.0
 @export var update_interval = 0.2
 const VIEW_ANGLE = 190.0
 const SMOOTHING_FACTOR = 0.2
@@ -128,7 +129,9 @@ func handle_attack():
 
 # TODO implement stun with stun gun
 func handle_stun():
-	pass
+	velocity = Vector3.ZERO
+	# TODO play stun anim
+	
 
 # helper functions
 func enter_state(new_state: State) :
