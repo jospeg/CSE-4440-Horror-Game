@@ -1,6 +1,10 @@
 [gd_scene format=4 uid="uid://vp5i7k1nt05d"]
 
 [ext_resource type="Script" uid="uid://dmycpfvy6pxi3" path="res://Scripts/door.gd" id="1_x7d5k"]
+[ext_resource type="Texture2D" uid="uid://b04yfmfowffpk" path="res://Textures/Puerta.jpg" id="2_gwaj8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_osbju"]
+albedo_texture = ExtResource("2_gwaj8")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mm7gy"]
 resource_name = "Puerta"
@@ -40,6 +44,9 @@ shadow_mesh = SubResource("ArrayMesh_3ibxf")
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_x7d5k"]
 data = PackedVector3Array(-0.8799, -0.9788, 0.022499999, -0.0055, -0.9788, -0.022499999, -0.8799, -0.9788, -0.022499999, -0.8799, -0.9788, 0.022499999, -0.0055, -0.9788, 0.022499999, -0.0055, -0.9788, -0.022499999, -0.8799, 1.1522, 0.022499999, -0.0055, 1.1522, -0.022499999, -0.0055, 1.1522, 0.022499999, -0.8799, 1.1522, 0.022499999, -0.8799, 1.1522, -0.022499999, -0.0055, 1.1522, -0.022499999, -0.0055, -0.9788, 0.022499999, -0.0055, 1.1522, -0.022499999, -0.0055, -0.9788, -0.022499999, -0.0055, -0.9788, 0.022499999, -0.0055, 1.1522, 0.022499999, -0.0055, 1.1522, -0.022499999, -0.8799, -0.9788, -0.022499999, -0.8799, 1.1522, 0.022499999, -0.8799, -0.9788, 0.022499999, -0.8799, -0.9788, -0.022499999, -0.8799, 1.1522, -0.022499999, -0.8799, 1.1522, 0.022499999, -0.0055, -0.9788, -0.022499999, -0.8799, 1.1522, -0.022499999, -0.8799, -0.9788, -0.022499999, -0.0055, -0.9788, -0.022499999, -0.0055, 1.1522, -0.022499999, -0.8799, 1.1522, -0.022499999, -0.8799, -0.9788, 0.022499999, -0.0055, 1.1522, 0.022499999, -0.0055, -0.9788, 0.022499999, -0.8799, -0.9788, 0.022499999, -0.8799, 1.1522, 0.022499999, -0.0055, 1.1522, 0.022499999)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_53bnw"]
+albedo_color = Color(0.15487596, 0.154876, 0.15487596, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_555du"]
 top_radius = 0.038085938
@@ -106,6 +113,7 @@ transform = Transform3D(0.99995553, 0.009430087, 0.00017701162, -0.009431207, 0.
 
 [node name="Puerta" type="MeshInstance3D" parent="hinge" unique_id=1537000715]
 transform = Transform3D(7.275958e-12, 7.5442586e-10, 0.99999994, -9.313226e-10, 0.99999994, -2.4908786e-10, 1.0937274, 0, 0, -0.005042076, 0.0693779, 0.96049976)
+material_override = SubResource("StandardMaterial3D_osbju")
 mesh = SubResource("ArrayMesh_mghwq")
 
 [node name="door" type="StaticBody3D" parent="hinge/Puerta" unique_id=1512938469]
@@ -118,14 +126,17 @@ transform = Transform3D(0.99999994, 7.5442586e-10, -7.275958e-12, -2.4908786e-10
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="hinge/Door Knob" unique_id=1106891432]
 transform = Transform3D(-2.8374226e-08, 0.5075203, -2.1346336e-08, 0, -2.218442e-08, -0.48834726, -0.6491266, -2.218442e-08, 9.330779e-16, 6.8872004, 1.1823584, 8.173303)
+material_override = SubResource("StandardMaterial3D_53bnw")
 mesh = SubResource("CylinderMesh_555du")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="hinge/Door Knob" unique_id=91409406]
 transform = Transform3D(-4.941205e-08, 0.15278864, -3.9138023e-08, 0, -6.678604e-09, -0.8953735, -1.130416, -6.678604e-09, 1.7107774e-15, 6.823361, 1.1813036, 8.170809)
+material_override = SubResource("StandardMaterial3D_53bnw")
 mesh = SubResource("CylinderMesh_555du")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="hinge/Door Knob" unique_id=357376119]
 transform = Transform3D(-4.941205e-08, 0.12093748, -3.9688743e-08, 0, -5.2863456e-09, -0.9079726, -1.130416, -5.2863456e-09, 1.7348502e-15, 6.95157, 1.1812048, 8.170809)
+material_override = SubResource("StandardMaterial3D_53bnw")
 mesh = SubResource("CylinderMesh_555du")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=412545742]

@@ -2,16 +2,16 @@ extends CharacterBody3D
 
 
 const SPEED = 5.0
-const JUMP_VELOCITY = 4.5
+const JUMP_VELOCITY = 4.0
 var crouch_speed = 2.5
 
 #var sensitivity = 0.003
-@onready var camera = $head/Camera3DCamera3D
+@onready var camera = $Camera3D
 @onready var collision = $CollisionShape3D
 @onready var headbob = $head/AnimationPlayer
 @onready var head = $head
 
-var crouch_height = 0.5
+var crouch_height = 0.2
 var stand_height = 1.8
 var crouching = false
 

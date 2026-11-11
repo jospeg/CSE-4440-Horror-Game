@@ -52,6 +52,7 @@ _data = {
 
 [node name="Player" type="CharacterBody3D" unique_id=887713004]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9609127, 0)
+floor_max_angle = 1.3962634
 script = ExtResource("1_4flbx")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1039482759]
@@ -61,7 +62,7 @@ mesh = SubResource("CapsuleMesh_555du")
 shape = SubResource("CapsuleShape3D_gocqp")
 
 [node name="RayCast3D" type="RayCast3D" parent="." unique_id=1329220849]
-transform = Transform3D(1, 0, 0, 0, -5.5048215e-08, -1, 0, 1.2593563, -4.371139e-08, 0, 0.5333549, -0.09011483)
+transform = Transform3D(1, 0, 0, 0, -6.249456e-08, -1, 0, 1.4297088, -4.371139e-08, 0, 0.5333549, -0.09011483)
 target_position = Vector3(0, -1.5, 0)
 script = ExtResource("2_cvnsp")
 
