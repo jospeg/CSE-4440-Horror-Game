@@ -4,6 +4,8 @@ extends CharacterBody3D
 @export var player_path : NodePath
 @onready var nav_agent = $NavigationAgent3D
 @onready var vision_ray: RayCast3D = $VisionRay
+@onready var mat = $MeshInstance3D.get_surface_override_material(0)
+
 
 # general variables
 @export var patrol_points: Array[Node3D] = []
@@ -31,6 +33,7 @@ var update_timer = 0.0
 
 
 func _ready() :
+	add_to_group("killer")
 	player = get_node(player_path)
 	enter_state( State.IDLE if patrol_points.is_empty() else State.PATROL)
 
@@ -45,18 +48,26 @@ func _physics_process(delta: float) -> void:
 	match current_state:
 		State.IDLE:
 			handle_idle()
+			mat.albedo_color = Color.WHITE
 		State.PATROL:
 			handle_patrol(delta)
+			mat.albedo_color = Color.GREEN
 		State.CHASE:
 			handle_chase(delta)
+			mat.albedo_color = Color.RED
 		State.INVESTIGATE:
+			nav_agent.target_desired_distance = 1.8
 			handle_investigate(delta)
+			mat.albedo_color = Color.ORANGE
 		State.ATTACK:
 			handle_attack()
+			mat.albedo_color = Color.BLACK
 		State.RETURN:
 			handle_return(delta)
+			mat.albedo_color = Color.PURPLE
 		State.STUN:
 			handle_stun()
+			mat.albedo_color = Color.YELLOW
 	
 	looking()
 	move_and_slide()
@@ -191,6 +202,9 @@ func move_towards(next_pos, speed):
 func stop_and_idle():
 	velocity = Vector3.ZERO
 	# TODO add idle animation
+
+func set_raycast_mask(layer: int, boolean: bool):
+	vision_ray.set_collision_mask_value(layer, boolean)
 
 # when thing(player/item) emits noise, call this function from the thing and pass global_position
 func sound_alert(pos: Vector3 ):

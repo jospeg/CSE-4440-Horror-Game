@@ -10,6 +10,9 @@ material = SubResource("StandardMaterial3D_gee14")
 radius = 0.4
 height = 1.8
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_scxnu"]
+albedo_color = Color(1, 0, 1, 1)
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_p3vtu"]
 radius = 0.4
 height = 1.8
@@ -19,6 +22,7 @@ script = ExtResource("1_tn6ma")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1735794937]
 mesh = SubResource("CapsuleMesh_1ptfn")
+surface_material_override/0 = SubResource("StandardMaterial3D_scxnu")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=793303974]
 shape = SubResource("CapsuleShape3D_p3vtu")

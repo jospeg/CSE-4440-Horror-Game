@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://b0qf4unhc6g3d" path="res://scenes/abandoned_house.tscn" id="6_gee14"]
 [ext_resource type="Shader" uid="uid://px4pakuj07kw" path="res://vignette.gdshader" id="7_u5sy4"]
 [ext_resource type="PackedScene" uid="uid://vp5i7k1nt05d" path="res://scenes/door.tscn" id="9_0tnpc"]
+[ext_resource type="PackedScene" uid="uid://bu66a35jf4u8r" path="res://scenes/cabinet.tscn" id="10_vtaks"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uwrxv"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -133,10 +134,10 @@ shape = SubResource("BoxShape3D_b57u1")
 [node name="Flashlight" parent="." unique_id=1284838227 instance=ExtResource("3_p57ef")]
 transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, -17.839878, 1.4668183, 10.370274)
 
-[node name="Player" parent="." unique_id=1767186545 instance=ExtResource("1_uwrxv")]
+[node name="Player" parent="." unique_id=1767186545 groups=["player"] instance=ExtResource("1_uwrxv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.340342, 1.4279702, 16.38078)
 
-[node name="Killer-V0" parent="." unique_id=1859695718 node_paths=PackedStringArray("patrol_points") instance=ExtResource("4_lbhrr")]
+[node name="Killer-V0" parent="." unique_id=1859695718 node_paths=PackedStringArray("patrol_points") groups=["killer"] instance=ExtResource("4_lbhrr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.261387, 1.8810043, -16.544954)
 player_path = NodePath("../Player")
 patrol_points = [NodePath("../NavigationRegion3D/PatrolPoints/point1"), NodePath("../NavigationRegion3D/PatrolPoints/point2"), NodePath("../NavigationRegion3D/PatrolPoints/point3"), NodePath("../NavigationRegion3D/PatrolPoints/point4")]
@@ -261,5 +262,11 @@ and puzzle yourway to safety.
 
 For now though, just explore"
 font_size = 50
+
+[node name="Cabinet" parent="." unique_id=1865108749 instance=ExtResource("10_vtaks")]
+transform = Transform3D(-1, 0, 2.6226832e-07, 0, 1, 0, -2.6226832e-07, 0, -1, 19.853422, 1.5069518, -15.37752)
+
+[node name="Cabinet2" parent="." unique_id=677034545 instance=ExtResource("10_vtaks")]
+transform = Transform3D(1, 0, -3.496911e-07, 0, 1, 0, 3.496911e-07, 0, 1, -24.426441, 1.5069518, 22.613705)
 
 [connection signal="button_pressed" from="TestCube" to="NavigationRegion3D/terrain/floor/archway/arch-cutout" method="_on_test_cube_button_pressed"]

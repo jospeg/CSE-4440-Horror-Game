@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bu66a35jf4u8r"]
+
+[ext_resource type="Script" uid="uid://c83csc04eycj" path="res://scripts/cabinet.gd" id="1_xr4xt"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_a6ker"]
+size = Vector3(1, 3, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ryrqj"]
+size = Vector3(1, 3, 2)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_a6ker"]
+height = 3.0009766
+radius = 1.9716797
+
+[node name="Cabinet" type="StaticBody3D" unique_id=1865108749]
+script = ExtResource("1_xr4xt")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=489394264]
+mesh = SubResource("BoxMesh_a6ker")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2112331366]
+shape = SubResource("BoxShape3D_ryrqj")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1662942779]
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=46394130]
+shape = SubResource("CylinderShape3D_a6ker")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1735452447]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6502794, 0.44182664, -2.5898218e-05)
+billboard = 1
+text = "Hide"
+
+[node name="hidePos" type="Marker3D" parent="." unique_id=1943721111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17582142, 0)
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

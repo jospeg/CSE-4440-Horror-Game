@@ -21,6 +21,7 @@ var _stun_ready_at := 0.0
 @onready var ray : RayCast3D = $head/Camera3D/RayCast3D
 
 func _ready():
+	add_to_group("player")
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	ray.add_exception(self)
 
@@ -100,4 +101,16 @@ func _headbob(time) -> Vector3:
 	pos.y = sin(time * BOB_FREQ) * BOB_AMP
 	pos.y = cos(time * BOB_FREQ)/2 * BOB_AMP
 	return pos
+	
+
+# hide func
+func enter_spot():
+	set_physics_process(false)
+	# hiding animation?
+	self.rotation_degrees = Vector3.ZERO
+
+# exit hiding
+func exit_spot():
+	set_physics_process(true)
+	self.rotation_degrees = Vector3.ZERO
 	
