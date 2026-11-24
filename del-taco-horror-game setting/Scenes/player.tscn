@@ -52,7 +52,7 @@ _data = {
 
 [node name="Player" type="CharacterBody3D" unique_id=887713004]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9609127, 0)
-floor_max_angle = 1.3962634
+floor_max_angle = 1.2566371
 script = ExtResource("1_4flbx")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1039482759]

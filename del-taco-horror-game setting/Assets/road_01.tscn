@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://curppvcfvnrfl"]
+
+[ext_resource type="PackedScene" uid="uid://caq0vmba6ees6" path="res://Objects/Assets Pack/Roads/Road_01.glb" id="1_g1ibp"]
+
+[node name="Road_01" unique_id=229957504 instance=ExtResource("1_g1ibp")]
