@@ -12,33 +12,31 @@ const BOB_FREQ = 2.0
 const BOB_AMP = 0.08
 var t_bob = 0.0
 
-# stun gun variables
-const STUN_COOLDOWN = 1.5
-var _stun_ready_at := 0.0
-
 @onready var head = $head
 @onready var camera = $head/Camera3D
 @onready var ray : RayCast3D = $head/Camera3D/RayCast3D
+@onready var stun_ray : RayCast3D = $head/Camera3D/StunRay
 
 func _ready():
 	add_to_group("player")
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	ray.add_exception(self)
+	stun_ray.add_exception(self)
 
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
-			head.rotate_y(-event.relative.x * SENSITIVITY)
-			camera.rotate_x(-event.relative.y * SENSITIVITY)
-			camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-75), deg_to_rad(80))
-			
+		head.rotate_y(-event.relative.x * SENSITIVITY)
+		camera.rotate_x(-event.relative.y * SENSITIVITY)
+		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-75), deg_to_rad(80))
+
 	if event.is_action_pressed("interact"):
 		_try_interact()
-		
+
 	if event.is_action_pressed("equip_flashlight"):
 		Inventory.equip(Inventory.Item.FLASHLIGHT)
 	elif event.is_action_pressed("equip_stungun"):
 		Inventory.equip(Inventory.Item.STUN_GUN)
-		
+
 	if event.is_action_pressed("use_item") and Inventory.equipped == Inventory.Item.STUN_GUN:
 		_shoot_stun_gun()
 
@@ -50,12 +48,7 @@ func _try_interact() -> void:
 		target.interact(self)
 
 func _shoot_stun_gun() -> void:
-	var now := Time.get_ticks_msec() / 1000.0
-	if now < _stun_ready_at:
-		return 
-	_stun_ready_at = now + STUN_COOLDOWN
-	
-	#ADD STUN LOGIC HERE / STUN SOUND EFFECTS HERE
+	stun_ray.try_shoot()
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -88,7 +81,7 @@ func _physics_process(delta: float) -> void:
 		# inertia again
 		velocity.x = lerp(velocity.x, direction.x * speed, delta * 2.0)
 		velocity.z = lerp(velocity.z, direction.z * speed, delta * 2.0)
-	
+
 	# head bob
 	t_bob += delta * velocity.length() * float(is_on_floor())
 	camera.transform.origin = _headbob(t_bob)
@@ -101,7 +94,6 @@ func _headbob(time) -> Vector3:
 	pos.y = sin(time * BOB_FREQ) * BOB_AMP
 	pos.y = cos(time * BOB_FREQ)/2 * BOB_AMP
 	return pos
-	
 
 # hide func
 func enter_spot():
@@ -113,4 +105,3 @@ func enter_spot():
 func exit_spot():
 	set_physics_process(true)
 	self.rotation_degrees = Vector3.ZERO
-	

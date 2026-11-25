@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d1h666y2hlm17"]
+
+[ext_resource type="Script" uid="uid://bbp4pk7ggt356" path="res://scripts/stungun_interact.gd" id="1_ryh15"]
+[ext_resource type="PackedScene" uid="uid://c3hcprsqydv3m" path="res://stungun/Taser_psx.glb" id="2_sksve"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b57u1"]
+
+[node name="StungunPickup" type="StaticBody3D" unique_id=518012739]
+script = ExtResource("1_ryh15")
+
+[node name="Taser_psx" parent="." unique_id=1007550458 instance=ExtResource("2_sksve")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.038773775, 0, -0.3722479)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2780486]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, -0.06932922, 0.21556972, 0.06295079)
+shape = SubResource("BoxShape3D_b57u1")

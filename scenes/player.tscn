@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://c3j1wqqwi8rpe" path="res://flashlight.gd" id="2_g2els"]
 [ext_resource type="Script" uid="uid://dj7age4f315tg" path="res://held_items.gd" id="3_dqkch"]
 [ext_resource type="PackedScene" uid="uid://dsoq5hlpssc8s" path="res://assets/Flashlight/Flashlight.fbx" id="3_qhqgy"]
+[ext_resource type="Script" uid="uid://c2pn213tlthiu" path="res://scripts/stungun.gd" id="3_tuyoq"]
+[ext_resource type="PackedScene" uid="uid://d0api7u7twir3" path="res://scenes/stungun.tscn" id="5_qlg0r"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_1ptfn"]
 radius = 0.3
@@ -40,6 +42,11 @@ spot_range = 15.0
 spot_angle = 30.0
 script = ExtResource("2_g2els")
 
+[node name="StunRay" type="RayCast3D" parent="head/Camera3D" unique_id=848287604]
+target_position = Vector3(0, 0, -5)
+collision_mask = 2
+script = ExtResource("3_tuyoq")
+
 [node name="Held Items" type="Node3D" parent="head/Camera3D" unique_id=1520470917]
 script = ExtResource("3_dqkch")
 
@@ -47,4 +54,6 @@ script = ExtResource("3_dqkch")
 transform = Transform3D(1.9902098, 1.8483196e-09, 0.19764955, -0.016584817, 1.9929467, 0.1669989, -0.1969525, -0.16782041, 1.983191, 0.39722836, -0.33996207, -0.5042531)
 visible = false
 
-[node name="Stungun" type="Node3D" parent="head/Camera3D/Held Items" unique_id=62351541]
+[node name="Stungun" parent="head/Camera3D/Held Items" unique_id=403138083 instance=ExtResource("5_qlg0r")]
+transform = Transform3D(0.9950781, 0.001755456, 0.09907781, -0.008705278, 0.9975261, 0.06975647, -0.09871024, -0.070275635, 0.9926317, 0.18455237, -0.5332238, -0.9635586)
+visible = false

@@ -4,11 +4,12 @@
 [ext_resource type="Script" uid="uid://58ogxoj3fjck" path="res://scripts/arch_cutout.gd" id="2_lnu2h"]
 [ext_resource type="Script" uid="uid://c8edggibgspn6" path="res://scripts/interact_test.gd" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://sa7enpwr6tvi" path="res://scenes/flashlight.tscn" id="3_p57ef"]
+[ext_resource type="PackedScene" uid="uid://d1h666y2hlm17" path="res://scenes/stungun_pickup.tscn" id="4_kvpfn"]
 [ext_resource type="PackedScene" uid="uid://dp70huui2n8w5" path="res://scenes/killer_v_0.tscn" id="4_lbhrr"]
-[ext_resource type="Script" uid="uid://c1b6saoasy3hv" path="res://cursor.gd" id="5_iywne"]
+[ext_resource type="Script" uid="uid://c1b6saoasy3hv" path="res://UI/cursor.gd" id="5_iywne"]
 [ext_resource type="PackedScene" uid="uid://b0qf4unhc6g3d" path="res://scenes/abandoned_house.tscn" id="6_gee14"]
 [ext_resource type="Shader" uid="uid://px4pakuj07kw" path="res://vignette.gdshader" id="7_u5sy4"]
-[ext_resource type="PackedScene" uid="uid://vp5i7k1nt05d" path="res://House assets/door.tscn" id="7_vtaks"]
+[ext_resource type="PackedScene" uid="uid://vp5i7k1nt05d" path="res://scenes/door.tscn" id="7_vtaks"]
 [ext_resource type="PackedScene" uid="uid://bu66a35jf4u8r" path="res://scenes/cabinet.tscn" id="10_vtaks"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uwrxv"]
@@ -135,11 +136,16 @@ shape = SubResource("BoxShape3D_b57u1")
 [node name="Flashlight" parent="." unique_id=1284838227 instance=ExtResource("3_p57ef")]
 transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, -17.839878, 1.4668183, 10.370274)
 
+[node name="StungunPickup" parent="." unique_id=518012739 instance=ExtResource("4_kvpfn")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -18.520267, 1.2618957, 10.3513155)
+
 [node name="Player" parent="." unique_id=1767186545 groups=["player"] instance=ExtResource("1_uwrxv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.340342, 1.4279702, 16.38078)
 
 [node name="Killer-V0" parent="." unique_id=1859695718 node_paths=PackedStringArray("patrol_points") groups=["killer"] instance=ExtResource("4_lbhrr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.261387, 1.8810043, -16.544954)
+collision_layer = 3
+collision_mask = 3
 player_path = NodePath("../Player")
 patrol_points = [NodePath("../NavigationRegion3D/PatrolPoints/point1"), NodePath("../NavigationRegion3D/PatrolPoints/point2"), NodePath("../NavigationRegion3D/PatrolPoints/point3"), NodePath("../NavigationRegion3D/PatrolPoints/point4")]
 

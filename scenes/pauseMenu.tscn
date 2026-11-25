@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://2i17nsyerxlu"]
 
-[ext_resource type="Script" uid="uid://d3wqj8vvx61ru" path="res://pause_menu.gd" id="1_qeqa7"]
+[ext_resource type="Script" uid="uid://d3wqj8vvx61ru" path="res://UI/pause_menu.gd" id="1_qeqa7"]
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=804043137]
 process_mode = 3

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d0api7u7twir3"]
+
+[ext_resource type="PackedScene" uid="uid://c3hcprsqydv3m" path="res://stungun/Taser_psx.glb" id="2_mm1yd"]
+
+[node name="Stungun" type="Node3D" unique_id=403138083]
+
+[node name="Taser_psx" parent="." unique_id=1196176965 instance=ExtResource("2_mm1yd")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)

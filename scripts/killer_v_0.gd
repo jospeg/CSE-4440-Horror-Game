@@ -30,6 +30,7 @@ var investigate_pos: Vector3
 var return_pos: Vector3
 var player = null
 var update_timer = 0.0
+var stun_timer = 0.0
 
 
 func _ready() :
@@ -66,7 +67,7 @@ func _physics_process(delta: float) -> void:
 			handle_return(delta)
 			mat.albedo_color = Color.PURPLE
 		State.STUN:
-			handle_stun()
+			handle_stun(delta)
 			mat.albedo_color = Color.YELLOW
 	
 	looking()
@@ -138,11 +139,20 @@ func handle_attack():
 	# TODO await anim.animation_finished
 	enter_state(State.CHASE)
 
-# TODO implement stun with stun gun
-func handle_stun():
-	velocity = Vector3.ZERO
-	# TODO play stun anim
+
+func stun(duration: float = -1.0) -> void:
+	if current_state == State.STUN:
+		return
+	stun_timer = duration if duration > 0.0 else stun_wait
+	enter_state(State.STUN)
 	
+# TODO implement stun with stun gun
+func handle_stun(delta):
+	velocity.x = 0.0
+	velocity.z = 0.0
+	stun_timer -= delta
+	if stun_timer <= 0.0:
+		enter_state(State.CHASE if can_see_player() else State.RETURN)
 
 # helper functions
 func enter_state(new_state: State) :
@@ -217,6 +227,8 @@ func can_see_player() -> bool:
 	return player and vision_ray.is_colliding() and vision_ray.get_collider() == player
 
 func looking():
+	if current_state == State.STUN:
+		return
 	if not player:
 		return
 	

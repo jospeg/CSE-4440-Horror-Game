@@ -2,7 +2,7 @@ extends Node3D
 
 @onready var models := {
 	Inventory.Item.FLASHLIGHT: $Flashlight,
-	# Inventory.Item.STUN_GUN: $Stungun,  
+	Inventory.Item.STUN_GUN: $Stungun,  
 }
 
 func _ready() -> void:
