@@ -16,6 +16,10 @@ var t_bob = 0.0
 @onready var camera = $head/Camera3D
 @onready var ray : RayCast3D = $head/Camera3D/RayCast3D
 @onready var stun_ray : RayCast3D = $head/Camera3D/StunRay
+@onready var stair_walker: Node3D = $StairWalker
+@onready var stair_ray_cast_3d: RayCast3D = $StairWalker/StairRayCast3D
+@onready var front_ray_cast_3d: RayCast3D = $StairWalker/FrontRayCast3D
+@onready var front_wall_ray_cast_3d: RayCast3D = $StairWalker/FrontWallRayCast3D
 
 func _ready():
 	add_to_group("player")
@@ -25,10 +29,14 @@ func _ready():
 
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
-		head.rotate_y(-event.relative.x * SENSITIVITY)
+		#head.rotate_y(-event.relative.x * SENSITIVITY)
+		#camera.rotate_x(-event.relative.y * SENSITIVITY)
+		#camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-75), deg_to_rad(80))
+
+		rotate_y(-event.relative.x * SENSITIVITY)
 		camera.rotate_x(-event.relative.y * SENSITIVITY)
 		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-75), deg_to_rad(80))
-
+			
 	if event.is_action_pressed("interact"):
 		_try_interact()
 
@@ -67,7 +75,7 @@ func _physics_process(delta: float) -> void:
 
 	# Get the input direction and handle the movement/deceleration.
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-	var direction = (head.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	var direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	# check if on floor, cannot control movement in air
 	if is_on_floor():
 		if direction:
@@ -87,6 +95,8 @@ func _physics_process(delta: float) -> void:
 	camera.transform.origin = _headbob(t_bob)
 
 	move_and_slide()
+	
+	stair_handler(input_dir)
 
 # headbob function, sin wave scaled with speed
 func _headbob(time) -> Vector3:
@@ -104,4 +114,12 @@ func enter_spot():
 # exit hiding
 func exit_spot():
 	set_physics_process(true)
-	self.rotation_degrees = Vector3.ZERO
+
+# step up function
+func stair_handler(input_dir):
+	if abs(input_dir.length()) > 0.1:
+		stair_walker.rotation.y = atan2(-input_dir.x, -input_dir.y)
+		if is_on_wall() and is_on_floor() and front_wall_ray_cast_3d:
+			if stair_ray_cast_3d.is_colliding() and !front_ray_cast_3d.is_colliding():
+				var step_height = stair_ray_cast_3d.get_collision_point().y - position.y
+				global_position.y += step_height + 0.1

@@ -1,7 +1,11 @@
 [gd_scene format=4 uid="uid://vp5i7k1nt05d"]
 
 [ext_resource type="Script" uid="uid://dmycpfvy6pxi3" path="res://scripts/door.gd" id="1_x7d5k"]
+[ext_resource type="Texture2D" uid="uid://b04yfmfowffpk" path="res://Textures/Puerta.jpg" id="2_83dcw"]
 [ext_resource type="Script" uid="uid://biaovhw0t8cjf" path="res://scripts/door_interact.gd" id="2_uvdjg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_la1wf"]
+albedo_texture = ExtResource("2_83dcw")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mm7gy"]
 resource_name = "Puerta"
@@ -107,6 +111,7 @@ transform = Transform3D(0.99995553, 0.009430087, 0.00017701162, -0.009431207, 0.
 
 [node name="Puerta" type="MeshInstance3D" parent="hinge" unique_id=1537000715]
 transform = Transform3D(7.275958e-12, 7.5442586e-10, 0.99999994, -9.313226e-10, 0.99999994, -2.4908786e-10, 1.0937274, 0, 0, -0.005042076, 0.0693779, 0.96049976)
+material_override = SubResource("StandardMaterial3D_la1wf")
 mesh = SubResource("ArrayMesh_mghwq")
 
 [node name="door" type="StaticBody3D" parent="hinge/Puerta" unique_id=1512938469]

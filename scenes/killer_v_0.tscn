@@ -7,29 +7,46 @@ albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_1ptfn"]
 material = SubResource("StandardMaterial3D_gee14")
-radius = 0.4
+radius = 0.3
 height = 1.8
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_scxnu"]
 albedo_color = Color(1, 0, 1, 1)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_p3vtu"]
-radius = 0.4
+radius = 0.3
 height = 1.8
 
 [node name="Killer-V0" type="CharacterBody3D" unique_id=1859695718]
 script = ExtResource("1_tn6ma")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1735794937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90989876, 0)
 mesh = SubResource("CapsuleMesh_1ptfn")
 surface_material_override/0 = SubResource("StandardMaterial3D_scxnu")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=793303974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90989876, 0)
 shape = SubResource("CapsuleShape3D_p3vtu")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=2116840839]
 
 [node name="VisionRay" type="RayCast3D" parent="." unique_id=2097702010]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49731517, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4072139, 0)
 target_position = Vector3(0, 0, -7)
 collision_mask = 2
+
+[node name="StairWalker" type="Node3D" parent="." unique_id=850732371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9017193, 0)
+
+[node name="StairRayCast3D" type="RayCast3D" parent="StairWalker" unique_id=442233824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.50051194, -0.35739708)
+target_position = Vector3(0, -0.33, 0)
+
+[node name="FrontRayCast3D" type="RayCast3D" parent="StairWalker" unique_id=942335734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48419926, 0)
+target_position = Vector3(0, 0, -0.4)
+
+[node name="FrontWallRayCast3D" type="RayCast3D" parent="StairWalker" unique_id=1353111781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8778695, 0)
+target_position = Vector3(0, 0, -0.4)

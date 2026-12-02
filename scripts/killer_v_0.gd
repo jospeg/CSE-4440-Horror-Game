@@ -5,6 +5,10 @@ extends CharacterBody3D
 @onready var nav_agent = $NavigationAgent3D
 @onready var vision_ray: RayCast3D = $VisionRay
 @onready var mat = $MeshInstance3D.get_surface_override_material(0)
+@onready var stair_walker: Node3D = $StairWalker
+@onready var stair_ray_cast_3d: RayCast3D = $StairWalker/StairRayCast3D
+@onready var front_ray_cast_3d: RayCast3D = $StairWalker/FrontRayCast3D
+@onready var front_wall_ray_cast_3d: RayCast3D = $StairWalker/FrontWallRayCast3D
 
 
 # general variables
@@ -34,6 +38,7 @@ var stun_timer = 0.0
 
 
 func _ready() :
+	update_interval = 0.0
 	add_to_group("killer")
 	player = get_node(player_path)
 	enter_state( State.IDLE if patrol_points.is_empty() else State.PATROL)
