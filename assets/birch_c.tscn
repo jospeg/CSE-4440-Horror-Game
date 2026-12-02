@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://duvh2lv5v0ihy"]
+
+[ext_resource type="PackedScene" uid="uid://cg2unyr5o7ul7" path="res://Objects/Assets Pack/Vegetation/Trees/Birch_C.glb" id="1_x27nv"]
+
+[node name="Birch_C" unique_id=392835226 instance=ExtResource("1_x27nv")]
