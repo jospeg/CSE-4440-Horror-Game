@@ -7,6 +7,7 @@ enum Item { NONE, FLASHLIGHT, STUN_GUN }
 var has_flashlight: bool = false
 var has_stunGun: bool = false
 var has_key: bool = false
+var keys_found = [ "BackDoor"]
 
 var equipped: Item = Item.NONE
 
