@@ -5,13 +5,17 @@ extends CharacterBody3D
 @onready var nav_agent = $NavigationAgent3D
 @onready var vision_ray: RayCast3D = $VisionRay
 @onready var mat = $MeshInstance3D.get_surface_override_material(0)
+@onready var stair_walker: Node3D = $StairWalker
+@onready var stair_ray_cast_3d: RayCast3D = $StairWalker/StairRayCast3D
+@onready var front_ray_cast_3d: RayCast3D = $StairWalker/FrontRayCast3D
+@onready var front_wall_ray_cast_3d: RayCast3D = $StairWalker/FrontWallRayCast3D
 
 
 # general variables
 @export var patrol_points: Array[Node3D] = []
 @export var walk_speed = 3.0
 @export var chase_speed = 4.0
-@export var attack_range = 1.5
+@export var attack_range = 0.5
 @export var investigate_wait = 3.0
 @export var patrol_wait = 2.0
 @export var stun_wait = 2.0
@@ -34,6 +38,7 @@ var stun_timer = 0.0
 
 
 func _ready() :
+	update_interval = 0.0
 	add_to_group("killer")
 	player = get_node(player_path)
 	enter_state( State.IDLE if patrol_points.is_empty() else State.PATROL)
@@ -72,6 +77,7 @@ func _physics_process(delta: float) -> void:
 	
 	looking()
 	move_and_slide()
+	stair_handler()
 
 # state machine handlers
 func handle_idle():
@@ -243,3 +249,10 @@ func looking():
 	var ray_forward = -vision_ray.global_transform.basis.z
 	var new_dir = ray_forward.slerp(to_player, SMOOTHING_FACTOR).normalized()
 	vision_ray.look_at(vision_ray.global_transform.origin + new_dir, Vector3.UP)
+
+# step up
+func stair_handler():
+	if is_on_wall() and is_on_floor() and front_wall_ray_cast_3d:
+		if stair_ray_cast_3d.is_colliding() and !front_ray_cast_3d.is_colliding():
+			var step_height = stair_ray_cast_3d.get_collision_point().y - position.y
+			global_position.y += step_height + 0.1

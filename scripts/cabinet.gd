@@ -27,7 +27,7 @@ func enter():
 	killer.set_raycast_mask(2, false)
 	player.global_position = hide_pos.global_position
 	player.enter_spot()
-	player.look_at(player.global_position - global_basis.z)
+	player.look_at(player.global_position + global_basis.x)
 	
 	label_3d.hide()
 	
@@ -36,7 +36,7 @@ func exit():
 		
 	killer.set_raycast_mask(2, true)
 	player.global_position = global_position + global_basis.x
-	player.look_at(player.global_position + global_basis.z)
+	player.look_at(player.global_position + global_basis.x)
 	player.exit_spot()
 	label_3d.show()
 

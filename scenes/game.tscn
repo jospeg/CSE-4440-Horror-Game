@@ -271,9 +271,6 @@ font_size = 50
 [node name="EnemyBoard" type="StaticBody3D" parent="." unique_id=1092422494]
 transform = Transform3D(-1.4901161e-07, 0, 1, 0, 1, 0, -1, 0, -1.4901161e-07, 0.93827343, 2.112506, 2.7693105)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="EnemyBoard" unique_id=1834868082]
-mesh = SubResource("BoxMesh_1ptfn")
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="EnemyBoard" unique_id=45680622]
 shape = SubResource("BoxShape3D_1ptfn")
 

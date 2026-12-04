@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ci6gwojwv1vup"]
+
+[ext_resource type="Script" uid="uid://c3jjd35j30me4" path="res://scripts/key.gd" id="1_yk2u2"]
+[ext_resource type="ArrayMesh" uid="uid://cnkq627g1u7w3" path="res://door_key.glb" id="2_fttkb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yk2u2"]
+albedo_color = Color(0.63417923, 0.3446993, 3.85046e-07, 1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fttkb"]
+points = PackedVector3Array(0.17496575, 0.0575, 0.0150000015, 0.17496575, 0.0575, -0.015, -0.175, 0.0575, 0.0150000015, 0.17496575, -0.0575, 0.0150000015, 0.17496575, -0.0575, -0.015, -0.175, 0.0575, -0.015, -0.175, -0.0575, 0.0150000015, -0.175, -0.0575, -0.015)
+
+[node name="Key" type="StaticBody3D" unique_id=1210131805]
+script = ExtResource("1_yk2u2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1212012881]
+transform = Transform3D(0.1, 0, -4.371139e-09, -4.371139e-09, 1.9106854e-16, -0.1, 0, 0.1, 1.9106854e-16, 0, 0.058, 0)
+mesh = ExtResource("2_fttkb")
+surface_material_override/0 = SubResource("StandardMaterial3D_yk2u2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1068529080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.058, 0)
+shape = SubResource("ConvexPolygonShape3D_fttkb")
