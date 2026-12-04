@@ -2,18 +2,18 @@ extends SpotLight3D
 
 # battery variables
 const BATTERY_DURATION := 300.0   # battery timer
-const FLICKER_INTERVAL := 60.0    # flicker interval
+const FLICKER_INTERVAL := 30.0    # flicker interval
 const DIM_START := 60.0           # last minute dimming
 
 # sway variables
 const MOUSE_SWAY_AMOUNT := 0.0006
 const MOUSE_SWAY_MAX := 0.12
 const SWAY_RETURN_SPEED := 8.0
-const WALK_SWAY_AMP := Vector2(0.015, 0.02)  
-const WALK_SWAY_FREQ := 2.0        #synced to player script camera bob 
+const WALK_SWAY_AMP := Vector2(0.015, 0.02)
+const WALK_SWAY_FREQ := 2.0        #synced to player script camera bob
 
 var battery := BATTERY_DURATION
-var _next_flicker := FLICKER_INTERVAL
+var _flicker_timer := 0.0
 var _flicker_mult := 1.0
 
 var _base_energy: float
@@ -38,30 +38,26 @@ func _unhandled_input(event: InputEvent) -> void:
 		_mouse_sway = _mouse_sway.clamp(Vector2.ONE * -MOUSE_SWAY_MAX, Vector2.ONE * MOUSE_SWAY_MAX)
 
 	if event.is_action_pressed("use_item") and Inventory.equipped == Inventory.Item.FLASHLIGHT:
-		if battery > 0.0:
-			visible = not visible
+		visible = not visible
 
 func _process(delta: float) -> void:
 	_update_battery(delta)
 	_update_sway(delta)
 
-# ---------- battery  functionality----------
-
+# ---------- battery functionality ----------
 func _update_battery(delta: float) -> void:
 	if not visible:
 		return
 
 	battery = max(battery - delta, 0.0)
 
-	if battery <= 0.0:
-		visible = false
-		return
-
-	var used := BATTERY_DURATION - battery
-	if used >= _next_flicker:
-		_next_flicker += FLICKER_INTERVAL
+	# flicker on a fixed interval, independent of battery level
+	_flicker_timer += delta
+	if _flicker_timer >= FLICKER_INTERVAL:
+		_flicker_timer -= FLICKER_INTERVAL
 		_flicker()
 
+	# dims over the last minute, then stays at the 0.25 floor
 	var dim := clampf(battery / DIM_START, 0.25, 1.0)
 	light_energy = _base_energy * dim * _flicker_mult
 
@@ -73,8 +69,7 @@ func _flicker() -> void:
 		await get_tree().create_timer(randf_range(0.03, 0.1)).timeout
 	_flicker_mult = 1.0
 
-# ---------- light sway----------
-
+# ---------- light sway ----------
 func _update_sway(delta: float) -> void:
 	_mouse_sway = _mouse_sway.lerp(Vector2.ZERO, delta * SWAY_RETURN_SPEED)
 

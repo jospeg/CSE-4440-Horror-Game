@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://b0qf4unhc6g3d" path="res://scenes/abandoned_house.tscn" id="6_gee14"]
 [ext_resource type="Shader" uid="uid://px4pakuj07kw" path="res://vignette.gdshader" id="7_u5sy4"]
 [ext_resource type="PackedScene" uid="uid://vp5i7k1nt05d" path="res://scenes/door.tscn" id="7_vtaks"]
+[ext_resource type="Script" uid="uid://vy2fjabbt3hd" path="res://scripts/stungun_cooldownUI.gd" id="10_dinhu"]
 [ext_resource type="PackedScene" uid="uid://bu66a35jf4u8r" path="res://scenes/cabinet.tscn" id="10_vtaks"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uwrxv"]
@@ -188,6 +189,38 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("5_iywne")
+
+[node name="Stungun Cooldown" type="Control" parent="UI Canvas" unique_id=415661370]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("10_dinhu")
+
+[node name="ProgressBar" type="ProgressBar" parent="UI Canvas/Stungun Cooldown" unique_id=553624842]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+show_percentage = false
+
+[node name="Label" type="Label" parent="UI Canvas/Stungun Cooldown" unique_id=983206925]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Vignette" type="CanvasLayer" parent="." unique_id=967043786]
 

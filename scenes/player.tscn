@@ -42,7 +42,7 @@ spot_range = 15.0
 spot_angle = 30.0
 script = ExtResource("2_g2els")
 
-[node name="StunRay" type="RayCast3D" parent="head/Camera3D" unique_id=848287604]
+[node name="StunRay" type="RayCast3D" parent="head/Camera3D" unique_id=848287604 groups=["stun_gun"]]
 target_position = Vector3(0, 0, -5)
 collision_mask = 2
 script = ExtResource("3_tuyoq")
