@@ -15,7 +15,7 @@ extends CharacterBody3D
 @export var patrol_points: Array[Node3D] = []
 @export var walk_speed = 3.0
 @export var chase_speed = 4.0
-@export var attack_range = 1.5
+@export var attack_range = 0.5
 @export var investigate_wait = 3.0
 @export var patrol_wait = 2.0
 @export var stun_wait = 2.0

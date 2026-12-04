@@ -128,11 +128,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.97133, 1.3673463, -37.6860
 [node name="Kitchen-Living" type="Marker3D" parent="NavigationRegion3D/PatrolPoints" unique_id=735552524]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.813892, 1.3673463, -46.75018)
 
+[node name="StairTop" type="Marker3D" parent="NavigationRegion3D/PatrolPoints" unique_id=995000248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.563247, 4.663755, -43.224213)
+
+[node name="2FDining" type="Marker3D" parent="NavigationRegion3D/PatrolPoints" unique_id=2113017400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.018879, 4.663755, -42.13919)
+
 [node name="Hall1End" type="Marker3D" parent="NavigationRegion3D/PatrolPoints" unique_id=1532211627]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.794149, 1.3673463, -40.18133)
 
 [node name="Hall1Start" type="Marker3D" parent="NavigationRegion3D/PatrolPoints" unique_id=1518646715]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9992535, 1.3673463, -40.18133)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4460518, 1.3673463, -40.18133)
 
 [node name="Toyota Crown no Outlines" parent="." unique_id=1938320218 instance=ExtResource("5_kry3j")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.009431, 0.83037084, -21.261814)
@@ -146,7 +152,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.467932, 0.92238426, -40.00
 collision_layer = 3
 collision_mask = 3
 player_path = NodePath("../Player")
-patrol_points = [NodePath("../NavigationRegion3D/PatrolPoints/Hall1End"), NodePath("../NavigationRegion3D/PatrolPoints/Hall1Start"), NodePath("../NavigationRegion3D/PatrolPoints/EntryWay"), NodePath("../NavigationRegion3D/PatrolPoints/Kitchen-Living")]
+patrol_points = [NodePath("../NavigationRegion3D/PatrolPoints/Hall1End"), NodePath("../NavigationRegion3D/PatrolPoints/Hall1Start"), NodePath("../NavigationRegion3D/PatrolPoints/EntryWay"), NodePath("../NavigationRegion3D/PatrolPoints/Kitchen-Living"), NodePath("../NavigationRegion3D/PatrolPoints/StairTop"), NodePath("../NavigationRegion3D/PatrolPoints/2FDining")]
 
 [node name="Keys" type="Node3D" parent="." unique_id=1628931479]
 
