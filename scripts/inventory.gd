@@ -5,7 +5,6 @@ signal inventory_changed
 
 enum Item { NONE, FLASHLIGHT, STUN_GUN }
 
-<<<<<<< HEAD
 var has_flashlight: bool = false:
 	set(value):
 		has_flashlight = value
@@ -20,12 +19,8 @@ var has_key: bool = false:
 	set(value):
 		has_key = value
 		inventory_changed.emit()
-=======
-var has_flashlight: bool = false
-var has_stunGun: bool = false
-var has_key: bool = false
+
 var keys_found = [ "BackDoor"]
->>>>>>> e2a37e305d119347b6ed086791dfb6d2d972411f
 
 var equipped: Item = Item.NONE
 
