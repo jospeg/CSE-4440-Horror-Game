@@ -77,6 +77,7 @@ func _physics_process(delta: float) -> void:
 	
 	looking()
 	move_and_slide()
+	stair_handler()
 
 # state machine handlers
 func handle_idle():
@@ -248,3 +249,10 @@ func looking():
 	var ray_forward = -vision_ray.global_transform.basis.z
 	var new_dir = ray_forward.slerp(to_player, SMOOTHING_FACTOR).normalized()
 	vision_ray.look_at(vision_ray.global_transform.origin + new_dir, Vector3.UP)
+
+# step up
+func stair_handler():
+	if is_on_wall() and is_on_floor() and front_wall_ray_cast_3d:
+		if stair_ray_cast_3d.is_colliding() and !front_ray_cast_3d.is_colliding():
+			var step_height = stair_ray_cast_3d.get_collision_point().y - position.y
+			global_position.y += step_height + 0.1

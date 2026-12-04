@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dp70huui2n8w5"]
 
 [ext_resource type="Script" uid="uid://dfe58iwqg2pvd" path="res://scripts/killer_v_0.gd" id="1_tn6ma"]
+[ext_resource type="PackedScene" uid="uid://72f4dh5e7kj0" path="res://Killer model/Models/Character_Killer.fbx" id="2_oaas2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gee14"]
 albedo_color = Color(1, 0, 0, 1)
@@ -22,8 +23,13 @@ script = ExtResource("1_tn6ma")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1735794937]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90989876, 0)
+visible = false
 mesh = SubResource("CapsuleMesh_1ptfn")
 surface_material_override/0 = SubResource("StandardMaterial3D_scxnu")
+
+[node name="Character_Killer" parent="." unique_id=943373660 instance=ExtResource("2_oaas2")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.013930917, 0.035916805, -0.058956623)
+gravity_scale = 0.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=793303974]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90989876, 0)
